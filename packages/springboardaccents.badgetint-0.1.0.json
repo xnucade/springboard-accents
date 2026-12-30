@@ -1,0 +1,16 @@
+{
+  "id": "springboardaccents.badgetint",
+  "name": "Badge Tint",
+  "version": "0.1.0",
+  "description": "Change the background color of Home Screen notification badges.",
+  "section": "Home Screen",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Badge color (hex)",
+      "kind": "text",
+      "default": "#6750D9"
+    }
+  ],
+  "script": "(() => {\n  const UIColor = cls(\"UIColor\");\n  const alwaysTemplate = 2;\n  if (!UIColor || !cls(\"SBIconBadgeView\")) return;\n\n  let active = true;\n  let changed = [];\n  let hexColor;\n  let color;\n\n  function readColor() {\n    const input = String(pref(\"color\") ?? \"\").trim();\n    const hex = input.match(/^#?([0-9a-f]{6})$/i)?.[1] ?? \"6750D9\";\n    if (hex === hexColor) return;\n    hexColor = hex;\n    const rgb = parseInt(hex, 16);\n    color = UIColor.colorWithRed_green_blue_alpha_(\n      (rgb >> 16) / 255, ((rgb >> 8) & 255) / 255, (rgb & 255) / 255, 1\n    );\n  }\n\n  function hasTemplate(image, entry) {\n    return image && image.renderingMode() === alwaysTemplate && image.isEqual_(entry.template);\n  }\n\n  function restore(entry) {\n    if (hasTemplate(entry.view.image(), entry)) entry.view.setImage_(entry.image);\n    if (entry.view.tintColor()?.isEqual_(entry.appliedColor)) entry.view.setTintColor_(entry.tint);\n  }\n\n  function refresh() {\n    const remaining = changed;\n    changed = [];\n\n    if (active) {\n      for (const badge of views(\"SBIconBadgeView\")) {\n        if (badge.isHidden()) continue;\n        const view = badge.subviews().find(child => String(child.class()) === \"SBDarkeningImageView\");\n        if (!view) continue;\n        const image = view.image();\n        if (!image) continue;\n\n        const index = remaining.findIndex(entry => view.isEqual_(entry.view));\n        let entry = index < 0 ? null : remaining.splice(index, 1)[0];\n        if (!entry || !hasTemplate(image, entry)) {\n          // SpringBoard can replace the image when the badge count changes.\n          const currentTint = view.tintColor();\n          const tint = entry && currentTint?.isEqual_(entry.appliedColor) ? entry.tint : currentTint;\n          entry = { view, image, tint, template: image.imageWithRenderingMode_(alwaysTemplate) };\n          if (!entry.template) continue;\n          view.setImage_(entry.template);\n        } else if (!view.tintColor()?.isEqual_(entry.appliedColor)) {\n          entry.tint = view.tintColor();\n        }\n\n        if (!view.tintColor()?.isEqual_(color)) view.setTintColor_(color);\n        entry.appliedColor = color;\n        changed.push(entry);\n      }\n    }\n\n    for (const entry of remaining) restore(entry);\n  }\n\n  function applyPreferences() {\n    readColor();\n    refresh();\n  }\n\n  let stop = every(3, refresh);\n  onPrefs(applyPreferences);\n  onSwitch(state => {\n    active = state;\n    applyPreferences();\n    if (active && !stop) stop = every(3, refresh);\n    if (!active && stop) {\n      stop();\n      stop = null;\n    }\n  });\n  applyPreferences();\n})();\n"
+}
