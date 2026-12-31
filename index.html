@@ -1,9 +1,81 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SpringBoard Accents</title>
-<h1>SpringBoard Accents</h1>
-<p>Add this page’s URL in the jinsb Sources tab to install Badge Tint, Low Battery Clock, and Quiet Bar.</p>
-<p><a href="repo.json">View the source manifest</a></p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e17">
+  <meta name="description" content="Install Badge Tint, Low Battery Clock, and Quiet Bar from SpringBoard Accents, a jinsb source by Kade’s Lab.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SpringBoard Accents · Kade’s Lab">
+  <meta property="og:description" content="Three small visual tweaks for the iPhone Home Screen and status bar.">
+  <meta property="og:url" content="https://xnucade.github.io/springboard-accents/">
+  <meta property="og:image" content="https://xnucade.github.io/springboard-accents/landscape.png">
+  <title>SpringBoard Accents · Kade’s Lab</title>
+  <link rel="canonical" href="https://xnucade.github.io/springboard-accents/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell navigation" aria-label="Main">
+      <a class="brand" href="https://dev.kadeslab.com/">
+        <img src="mark.svg" width="26" height="26" alt="">
+        Kade’s Lab
+      </a>
+      <a class="quiet-link" href="https://github.com/xnucade/springboard-accents">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <div class="shell hero-inner">
+        <h1 id="heading">SpringBoard<br><span>Accents</span></h1>
+        <p class="intro">Give your Home Screen badges a new color, make the clock warn you at low battery, and turn down the signal icons.</p>
+        <div class="source">
+          <div class="source-row">
+            <label class="visually-hidden" for="source-url">jinsb source URL</label>
+            <input id="source-url" type="url" value="https://xnucade.github.io/springboard-accents/" readonly spellcheck="false" autocapitalize="off">
+            <button id="copy-url" type="button" hidden>Copy source URL</button>
+          </div>
+          <p id="copy-status" role="status">Paste the URL in the <strong>Sources</strong> tab in jinsb.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell tweaks" aria-labelledby="tweak-heading">
+      <h2 id="tweak-heading">The tweaks</h2>
+      <div class="card-grid">
+        <article class="card badge-card">
+          <div class="preview" aria-hidden="true"><div class="app-tile"><span class="mail"></span><span class="badge">3</span></div></div>
+          <h3>Badge Tint</h3>
+          <p>Choose a hex color for your Home Screen notification badges.</p>
+        </article>
+        <article class="card clock-card">
+          <div class="preview" aria-hidden="true"><div class="clock">9:41</div></div>
+          <h3>Low Battery Clock</h3>
+          <p>Turn the clock amber when you’re unplugged and reach your chosen battery threshold.</p>
+        </article>
+        <article class="card signal-card">
+          <div class="preview" aria-hidden="true">
+            <div class="status-example">
+              <span>9:41</span>
+              <span class="signals"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="wifi"></span></span>
+              <span class="battery"></span>
+            </div>
+          </div>
+          <h3>Quiet Bar</h3>
+          <p>Dim Wi-Fi and cellular icons while keeping the clock and battery easy to read.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a class="quiet-link" href="repo.json">Source manifest <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
 </html>
