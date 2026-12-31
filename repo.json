@@ -5,11 +5,11 @@
     {
       "id": "springboardaccents.badgetint",
       "name": "Badge Tint",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Change the background color of Home Screen notification badges.",
       "section": "Home Screen",
-      "file": "packages/springboardaccents.badgetint-0.2.0.json",
-      "sha256": "9eee193fa98402007ae80b478b779493db6935c11ffd8fd2b42987cc67968d5d"
+      "file": "packages/springboardaccents.badgetint-0.2.1.json",
+      "sha256": "0380d31f5a3c1867078ec1238490468b715469bca54d6b602702558d4d77c575"
     },
     {
       "id": "springboardaccents.lowbatteryclock",
