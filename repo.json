@@ -14,20 +14,20 @@
     {
       "id": "springboardaccents.lowbatteryclock",
       "name": "Low Battery Clock",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Turn the status-bar clock amber at low battery and restore its color when plugged in.",
       "section": "Status Bar",
-      "file": "packages/springboardaccents.lowbatteryclock-0.1.0.json",
-      "sha256": "d3cfc61cc643315de173a4a8e9e1f63f6c51c737dab3c8628d067191dabcfcd6"
+      "file": "packages/springboardaccents.lowbatteryclock-0.1.1.json",
+      "sha256": "13e32bd08627598041d78a3caec9d6214577b578d75a4aabb75ccc91eec5f5c0"
     },
     {
       "id": "springboardaccents.quietbar",
       "name": "Quiet Bar",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Dim the Wi-Fi and cellular signal indicators in the status bar.",
       "section": "Status Bar",
-      "file": "packages/springboardaccents.quietbar-0.1.0.json",
-      "sha256": "3f0ecf062c89f5d03a9f863608db8b0aee3d78953247a3d038a6fa2d2d696a20"
+      "file": "packages/springboardaccents.quietbar-0.1.1.json",
+      "sha256": "65bf1b253d5dfb52f4f00b7c7c155fed0da2026ee0a714860cfc0c2166c132a0"
     }
   ]
 }
